@@ -3,7 +3,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
-// Set BASE_PATH=/t32 when serving from https://<user>.github.io/t32/
+// Set BASE_PATH=/t32 when serving from https://serre-ai.github.io/t32/, as CI does
 const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
 
 export default defineConfig({
