@@ -6,36 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-27
+
+T32 moves to a new address. The crate's code, the vectors and draft 0.3 do not change.
+
 ### Added
 
-- Repository furniture: `scripts/task`, the single entry point to every check; `scripts/agent`, the worktree workflow; git hooks; `CLAUDE.md`; CODEOWNERS; Dependabot; `.editorconfig` and `.gitattributes`; pinned Rust and Node toolchains; a feature-request form and a proposal form for Discussions.
+- The specification as an Internet-Draft PDF, published with the site.
+- The playground draws a stamp as a row of characters. Choose a character, or drag across them, to end the stamp there; play it to build the stamp one character at a time.
+- A drawn mark, in the header, the favicon and the link-preview image, and a design-system page at `/system/`.
+- `SUPPORT.md`, a feature-request form, and a proposal form for Discussions.
+- `scripts/task`, the single entry point to every check, and `scripts/agent`, the worktree workflow. The Rust and Node versions are pinned.
 - GitHub releases, made by the publish workflow from this file.
-- `SUPPORT.md`, which says where each kind of question goes.
-- The specification as an Internet-Draft PDF, built by `scripts/task build` and published with the site, linked from the Specification page, the overview, every page's footer and the README.
-- A design-system page at `/system/`, linked from the footer: principles, the mark, colour, type, space, frame and parts, with every value read from the stylesheet when the site is built.
-- The playground draws a stamp as a row of characters, with every position the input can reach and the span each one names. Choosing a character ends the stamp there; added characters drop in one after another, and the stamp can be played from one character up. Motion is off for readers who ask for less.
-- A drawn mark, made from Public Sans outlines by `tools/mark.py`, in the header, the favicon (which now follows the colour scheme) and the link-preview image.
 
 ### Changed
 
-- The repository is now [serre-ai/t32](https://github.com/serre-ai/t32), and the site is at [serre-ai.github.io/t32](https://serre-ai.github.io/t32/). Every link, `CITATION.cff` and the crate's `repository` and `homepage` name the new addresses. GitHub redirects the old repository address, but not the old site address.
-- CI runs `scripts/task check`, and branch protection requires one aggregate status, `required`.
-- In the playground's advanced view, the length runs to 16 characters for any input: characters past what the input states are hatched and treat it as exact. Dragging across the characters sets the length.
-- Tables say what they show: numeric columns in the specification and guide are right-aligned, the alphabet and era tables mark where their second half begins, the current era is highlighted alone, and the durations table explains how a duration is read.
-- Formulas are typeset: SPEC.md writes its math in LaTeX syntax (`$2^{40}$`, `$u(n) > r/\sqrt{32}$`), which GitHub renders, and the site turns it into MathML when it is built, with no script in the page.
-- The navigation bar holds five words in one line, with the current page marked by the mark's square full stop; the mark leads home and the source is linked from the footer. On phones, page contents fold into one line, and two-part tables stack.
-- The site's copy is plainer and shorter: short sentences, no repeated points, fewer slogans, and no jargon such as "rubber era" or "erratum" where an everyday word works.
-- The site's type follows one scale, 16px × 2^(n/5), so five steps double the size; headings, ledes, labels and figures each take a step of it. Muted text is darker, to hold 4.5:1 contrast, and tests now fail the build if a text colour falls below that.
+- The repository is now [serre-ai/t32](https://github.com/serre-ai/t32), and the site is [serre-ai.github.io/t32](https://serre-ai.github.io/t32/). GitHub redirects the old repository address, but not the old site address.
+- The site's copy is shorter and plainer.
+- Formulas in the specification are written in LaTeX syntax, which GitHub renders and the site turns into MathML.
+- In the playground's advanced view, the length runs to 16 characters for any input. Characters past what the input states are hatched.
+- The site has one type scale, right-aligned numeric columns, a one-line navigation bar, and phone layouts that fit. The build fails if a text colour falls below 4.5:1 contrast.
 
 ### Fixed
 
-- The crate's tests and its check on Rust 1.70 pass with serde 1.0.230, which itself needs Rust 1.71. The README says which serde to use on Rust 1.70.
+- The crate's tests pass with serde 1.0.230, which needs Rust 1.71. The README says which serde to use on Rust 1.70.
 - In the playground, a time in your time zone names its era before 1 CE. It gave the year 13243 BCE as 13243.
-- On the Participate page, the steps from draft to standard no longer run into each other. On phones, the overview's enlargement figure fits the screen.
+- On the Participate page, the steps from draft to standard no longer run into each other.
 
 ### Security
 
-- The site moves to SvelteKit 3, with Vite 8, vite-plugin-svelte 7, adapter-static 4 and TypeScript 6. This fixes two SvelteKit advisories (an XSS through an untrusted `cache-control` header in prerendered pages, and URL redirection through enhanced form submission) and one in `cookie`. The `deepmerge` advisory has no fixed release; it is reachable only at build time, through the site's own configuration.
+- The site moves to SvelteKit 3 and Vite 8.4, which fixes advisories in SvelteKit, `cookie` and Vite. The Vite advisory, [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7), affects only a development server open to the network. The crate and the published site were not affected.
 
 ## [0.3.0] - 2026-11-01
 
@@ -75,6 +75,7 @@ First release on crates.io. Implements specification draft 0.2.
 - Optional serde support.
 - Support for Rust 1.70 and later.
 
-[Unreleased]: https://github.com/serre-ai/t32/compare/t32-v0.3.0...HEAD
+[Unreleased]: https://github.com/serre-ai/t32/compare/t32-v0.3.1...HEAD
+[0.3.1]: https://github.com/serre-ai/t32/compare/t32-v0.3.0...t32-v0.3.1
 [0.3.0]: https://github.com/serre-ai/t32/compare/t32-v0.2.0...t32-v0.3.0
 [0.2.0]: https://github.com/serre-ai/t32/releases/tag/t32-v0.2.0
