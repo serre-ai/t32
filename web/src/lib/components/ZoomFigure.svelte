@@ -33,7 +33,7 @@
 	</div>
 	<figcaption class="caption">
 		Reading <span class="data">{stamp}</span> from the left. Each character picks one of 32 equal parts
-		of the span before it, so every row is the marked part of the row above, enlarged 32 times.
+		of the span before it. Each row enlarges the marked part of the row above.
 	</figcaption>
 </figure>
 

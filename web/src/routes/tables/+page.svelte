@@ -153,7 +153,7 @@
 	<header class="titleblock">
 		<span class="label">T32 · Draft {DRAFT} · Reference tables</span>
 		<h1>Tables</h1>
-		<p class="lede">Reference values for T32, each computed by the TypeScript implementation when the site is built.</p>
+		<p class="lede">Reference values, computed by the TypeScript implementation when the site is built.</p>
 	</header>
 
 	<aside class="rail">
@@ -163,9 +163,8 @@
 	<div class="main">
 		<h2 id="alphabet"><span class="secno">1</span>Alphabet</h2>
 		<p>
-			Crockford base32: the digits and 22 letters, in order, each standing for five bits. I, L, O and U are
-			never written. On input, upper and lower case are both accepted, O is read as 0, and I or L as 1,
-			which helps with stamps copied by hand. U is rejected.
+			Crockford base32: the digits and 22 letters, in order, five bits each. I, L, O and U are never
+			written. Input may be in either case. O is read as 0, and I or L as 1; U is rejected.
 		</p>
 		<div class="pair">
 			{#each [alphabet.slice(0, 16), alphabet.slice(16)] as half, h (h)}
@@ -184,8 +183,7 @@
 
 		<h2 id="precision"><span class="secno">2</span>Length and resolution</h2>
 		<p>
-			A stamp's length says how finely the time was recorded. It says nothing about how accurate the clock
-			was. Each character adds five bits and divides the unit by 32. Five lengths also have a fixed-width binary form, named
+			A stamp's length says how finely the time was recorded, not how accurate the clock was. Each character adds five bits and divides the unit by 32. Five lengths also have a fixed-width binary form, named
 			T32-<i>n</i> in the specification.
 		</p>
 		<div class="table-wrap">
@@ -200,7 +198,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p>An encoder must not write more characters than its clock can measure. The longest it may use is the length whose unit is closest to the clock's resolution.</p>
+		<p>An encoder must not write more characters than its clock can measure. Its maximum is the length whose unit is closest to the clock's resolution.</p>
 		<div class="table-wrap">
 			<table>
 				<thead><tr><th>Source resolution</th><th class="num">Maximum length</th><th>Unit at that length</th></tr></thead>
@@ -215,9 +213,9 @@
 
 		<h2 id="eras"><span class="secno">3</span>Eras (first character)</h2>
 		<p>
-			Each era is {@html data.math.era} seconds, about 1,089 years, and every stamp written in it starts with
-			its character. Years are UTC, in the proleptic Gregorian calendar, so era G, the present one,
-			begins in 1999: the epoch, midnight TAI, is 23:59:28 UTC on 31 December.
+			Each era is {@html data.math.era} seconds, about 1,089 years, and every stamp in it starts with
+			its character. Years are UTC, in the proleptic Gregorian calendar. Era G, the present one, begins
+			in 1999, because midnight TAI is 23:59:28 UTC on 31 December.
 		</p>
 		<EraStrip {eras} current="G" />
 		<div class="pair">
@@ -284,7 +282,7 @@
 		</div>
 
 		<h2 id="moments"><span class="secno">7</span>Notable moments</h2>
-		<p>Each moment is encoded at length 8. Before 1972, TAI − UTC was fractional, so a one-second stamp starts part-way through a UTC second.</p>
+		<p>Encoded at length 8. Before 1972, TAI − UTC was fractional, so a one-second stamp starts part-way through a UTC second.</p>
 		<div class="table-wrap">
 			<table>
 				<thead><tr><th>Moment</th><th>Stamp starts (UTC)</th><th>T32</th></tr></thead>
@@ -298,8 +296,7 @@
 
 		<h2 id="leap-seconds"><span class="secno">8</span>Leap seconds</h2>
 		<p>
-			All 27 leap seconds inserted so far. Each has its own T32 stamp, because to T32 a leap second is an
-			ordinary second. IERS Bulletin C 72 announced no leap second for the end of 2026, and the CGPM has
+			The 27 leap seconds so far. Each has its own stamp: in T32, a leap second is an ordinary second. IERS Bulletin C 72 announced no leap second for the end of 2026, and the CGPM has
 			made UTC continuous from 2027-05-20, so no more are expected.
 		</p>
 		<LeapChart />
@@ -344,7 +341,7 @@
 		</div>
 
 		<h2 id="vectors"><span class="secno">10</span>Test vectors</h2>
-		<p>Encoding vectors, recomputed here by the TypeScript implementation. The <a href="../spec/#test-vectors">specification</a> also has decoder, parser, duration and error vectors.</p>
+		<p>Encoding vectors. The <a href="../spec/#test-vectors">specification</a> also has decoder, parser, duration and error vectors.</p>
 		<div class="table-wrap">
 			<table>
 				<thead><tr><th>Case</th><th>UTC</th><th class="num">Length</th><th>Stamp</th></tr></thead>

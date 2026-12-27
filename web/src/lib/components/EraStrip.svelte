@@ -15,8 +15,8 @@
 		<span class="tick end" style="left: 100%">{eras[eras.length - 1].to}</span>
 	</div>
 	<figcaption class="caption">
-		The eight-character range, split by its first character. The bias puts the epoch at the exact centre:
-		instants before 2000 start with 0 to F, and instants after it with G to Z.
+		The eight-character range, split by first character. The epoch is at the exact centre: earlier times
+		start with 0 to F, later ones with G to Z.
 	</figcaption>
 </figure>
 
