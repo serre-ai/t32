@@ -11,7 +11,7 @@
 		MAX_LEN, fromUnixMs, fromFx, unixNsToFx, truncate, contains, format, formatDuration, durationBetween,
 		durationToNs, unitSeconds, maxLengthFor, type Stamp
 	} from '$lib/t32';
-	import { readInput, errorText, describe, encode, humanSpan, secondsString, type Input } from '$lib/describe';
+	import { readInput, errorText, describe, encode, humanSpan, localTime, secondsString, type Input } from '$lib/describe';
 
 	let { data } = $props();
 
@@ -117,7 +117,7 @@
 	const local = $derived.by(() => {
 		if (!mounted || !d || d.startUnixMs === null) return '';
 		try {
-			return new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'long' }).format(new Date(d.startUnixMs));
+			return localTime(d.startUnixMs);
 		} catch {
 			return '';
 		}
@@ -388,7 +388,7 @@
 	<header class="titleblock">
 		<span class="label">T32 · Draft {DRAFT} · Playground</span>
 		<h1>Playground</h1>
-		<p class="lede">Type a date or a T32 stamp, and see the span of time it stands for.</p>
+		<p class="lede">Type a date or a T32 stamp to see the span of time it stands for.</p>
 	</header>
 
 	<aside class="rail">
@@ -428,7 +428,7 @@
 			</dl>
 			{/if}
 			<p class="hint">
-				In the box, ↑ and ↓ move to the next and previous stamp. Everything runs in your browser. The page address includes what you typed, so you can share a link to it.
+				In the box, ↑ and ↓ move to the next and previous stamp. Everything runs in your browser. The page address holds what you typed, so you can share it.
 				<button class="link" onclick={() => copy('link', location.href)}>{copied === 'link' ? 'Link copied' : 'Copy link'}</button>
 			</p>
 		</div>
@@ -479,9 +479,9 @@
 				{#if current.maxLen < 8}
 					<p class="muted small">
 						{#if current.kind === 'stamp'}
-							A short stamp covers a long span. You can shorten it further, but you can't add precision it never had.
+							A short stamp covers a long span. You can shorten it, but not add precision it never had.
 						{:else}
-							This is given to {current.precision}, so the stamp is no more precise than that. {current.precision === 'the day' ? 'Add a time, such as 15:30,' : 'Add seconds'} for more.
+							This is given to {current.precision}, so the stamp is no finer. {current.precision === 'the day' ? 'Add a time, such as 15:30,' : 'Add seconds'} for more.
 						{/if}
 					</p>
 				{/if}
@@ -494,7 +494,7 @@
 					{:else}
 						This {current.unix ? 'Unix time' : 'date'} is written to {current.precision}, which {current.maxLen} characters cover.
 					{/if}
-					The hatched characters after that treat the input as exact. They add digits but no real information, and an encoder would stop at {current.maxLen}.
+					The hatched characters treat the input as exact. They add digits, not information; an encoder stops at {current.maxLen}.
 				</p>
 			{/if}
 			{#if current && alternative?.stamp}
@@ -547,7 +547,7 @@
 				</div>
 
 				<h3>How to read it</h3>
-				<p class="small muted">Read a stamp from the left. Each character picks one of 32 equal parts of the span before it; the bar shows which.</p>
+				<p class="small muted">From the left, each character picks one of 32 equal parts of the span before it. The bar shows which.</p>
 				<ol class="reading">
 					{#each ladder.slice(0, shown.stamp.len) as row, i (row.stamp.len)}
 						<li

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readInput, humanSpan, shortSpan, describe } from './describe.ts';
+import { readInput, humanSpan, shortSpan, describe, localTime } from './describe.ts';
 import { format, fromFx, parse, parseUtc, unitSeconds } from './t32.ts';
 
 const stampOf = (text: string, len?: number) => {
@@ -79,4 +79,14 @@ test('below a nanosecond, the end is named by its distance from the start', () =
 	assert.equal(d.start, '2026-10-31T03:13:00.250000000Z');
 	assert.equal(d.end, '≈ 931 ps later');
 	assert.notEqual(describe(fromFx(parseUtc('2026-10-31T03:13:00.25Z'), 13)).end, '2026-10-31T03:13:00.250000000Z');
+});
+
+test('local times name the era before 1 CE, and only then', () => {
+	const at = (text: string) => describe(parse(text)).startUnixMs!;
+	assert.match(localTime(at('20260230'), 'en-US', 'UTC'), /November 22, 13243 B/);
+	assert.doesNotMatch(localTime(at('G0S7G6B1'), 'en-US', 'UTC'), /\bAD\b/);
+	// New York is behind UTC, so 1 CE begins there while it is still 1 BCE.
+	const newYear = Date.UTC(2001, 0, 1) - 730_485 * 86_400_000;
+	assert.doesNotMatch(localTime(newYear, 'en-US', 'UTC'), /BC/);
+	assert.match(localTime(newYear, 'en-US', 'America/New_York'), /December 31, 1 BC/);
 });

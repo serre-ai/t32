@@ -85,9 +85,8 @@
 		<span class="label">T32 · Design system</span>
 		<h1>How the site is set</h1>
 		<p class="lede">
-			The colours, type, spacing and components this site uses. The values on this page are read from
-			the site's stylesheet when the site is built, and the examples use the same styles as every other
-			page, so this page always matches the rest of the site.
+			The colours, type, spacing and components this site uses, read from its stylesheet when the site
+			is built.
 		</p>
 	</header>
 
@@ -100,15 +99,15 @@
 
 		<dl class="pairs">
 			<dt>Text first</dt>
-			<dd>The site exists to explain a specification. Anything that doesn't help with that is left out.</dd>
+			<dd>The site explains a specification. Anything that doesn't help with that is left out.</dd>
 			<dt>Thin lines</dt>
-			<dd>Thin rules separate rows and sections. Tinted backgrounds are used only for code, notes and the digits after the eighth.</dd>
+			<dd>Rules separate rows and sections. Only code, notes and the digits after the eighth have a tinted background.</dd>
 			<dt>One accent colour</dt>
-			<dd>Blue is used for things you can click or choose, and for the highlighted cell in figures.</dd>
+			<dd>Blue marks what you can click or choose, and the highlighted cell in figures.</dd>
 			<dt>Numbers line up</dt>
 			<dd>Numbers in columns use fixed-width digits. Stamps are set in the normal text font, not as code.</dd>
 			<dt>No jumping</dt>
-			<dd>Anything that loads late, like the live clock, has its space reserved, and its placeholder can't be mistaken for a real value.</dd>
+			<dd>Anything that loads late, like the live clock, has its space reserved. Its placeholder can't be mistaken for a value.</dd>
 		</dl>
 
 		<h2 id="mark"><span class="secno">2</span>The mark</h2>
@@ -151,7 +150,7 @@
 		</figure>
 
 		<ul class="rules">
-			<li>Use the shapes in <a href="https://github.com/oddurs/t32/blob/main/web/static/mark.svg"><code>mark.svg</code></a> rather than typing the name in a font. <a href="https://github.com/oddurs/t32/blob/main/tools/mark.py"><code>tools/mark.py</code></a> generates the file.</li>
+			<li>Use the shapes in <a href="https://github.com/serre-ai/t32/blob/main/web/static/mark.svg"><code>mark.svg</code></a> rather than typing the name in a font. <a href="https://github.com/serre-ai/t32/blob/main/tools/mark.py"><code>tools/mark.py</code></a> generates the file.</li>
 			<li>Leave clear space around it of at least half its capital height. When the capitals would be smaller than 12px, use the square tile instead.</li>
 			<li>The letters use the text colour and the full stop uses the accent colour. Don't recolour it in any other way.</li>
 			<li>In a sentence, write the name as plain text: T32.</li>
@@ -161,9 +160,8 @@
 
 		<p>
 			The palette is an off-white background, near-black text, two greys and one blue. Dark mode has its
-			own values, chosen to work on a dark background rather than inverted from the light ones. The
-			contrast column is measured against the page background. The build fails if any text colour drops
-			below 4.5:1 against either background colour, in light or dark mode.
+			own values, not the light ones inverted. The last column is contrast against the page background.
+			The build fails if a text colour drops below 4.5:1 on either background, in light or dark mode.
 		</p>
 
 		<div class="table-wrap">
@@ -338,8 +336,8 @@
 
 		<figure class="measure">
 			<p>
-				This paragraph is set to that width. Lines of about 70 characters are long enough to read
-				comfortably and short enough that your eye can easily find the start of the next line.
+				This paragraph is set to that width. Lines of about 70 characters read comfortably, and are
+				short enough that your eye easily finds the start of the next one.
 			</p>
 			<span class="measure-rule" aria-hidden="true"></span>
 			<figcaption class="caption">The paragraph width, <code>--measure</code>: about 70 characters.</figcaption>
@@ -347,7 +345,7 @@
 
 		<h2 id="parts"><span class="secno">7</span>Parts</h2>
 
-		<p>The components pages are built from. Each one is a plain HTML element or a CSS class.</p>
+		<p>Each one is a plain HTML element or a CSS class.</p>
 
 		<div class="parts">
 			<section class="part" aria-labelledby="p-actions">
@@ -363,7 +361,7 @@
 
 			<section class="part" aria-labelledby="p-links">
 				<h3 id="p-links">Links <code>a</code></h3>
-				<p>Read the <a href={resolve('spec/')}>specification</a>, or the <a href="https://github.com/oddurs/t32">source</a>. The underline is a light tint until you hover over the link.</p>
+				<p>Read the <a href={resolve('spec/')}>specification</a>, or the <a href="https://github.com/serre-ai/t32">source</a>. The underline is a light tint until you hover over the link.</p>
 			</section>
 
 			<section class="part" aria-labelledby="p-fields">
@@ -397,7 +395,7 @@
 
 			<section class="part" aria-labelledby="p-note">
 				<h3 id="p-note">Note <code>.note</code></h3>
-				<div class="note"><p>Use a note for something the reader would otherwise get wrong. Don't use one just for emphasis.</p></div>
+				<div class="note"><p>Use a note for something the reader would otherwise get wrong, not for emphasis.</p></div>
 			</section>
 
 			<section class="part" aria-labelledby="p-code">

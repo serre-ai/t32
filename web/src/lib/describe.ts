@@ -218,3 +218,19 @@ export function describe(stamp: Stamp): Description {
 }
 
 export const encode = (fx: bigint, len: number): Stamp => fromFx(fx, len);
+
+/**
+ * A Unix time in the reader's language and time zone, or in those given. Years before 1 CE
+ * name their era: without it, 13243 BCE and 13243 CE read the same.
+ */
+export function localTime(unixMs: number, locale?: string, timeZone?: string): string {
+	const date = new Date(unixMs);
+	// dateStyle cannot be combined with an era, so ask for the parts only when one is needed.
+	const plain = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeStyle: 'long', timeZone });
+	const era = new Intl.DateTimeFormat('en', { era: 'short', timeZone }).formatToParts(date).find((p) => p.type === 'era');
+	if (era?.value !== 'BC') return plain.format(date);
+	return new Intl.DateTimeFormat(locale, {
+		weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', era: 'short',
+		hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short', timeZone
+	}).format(date);
+}

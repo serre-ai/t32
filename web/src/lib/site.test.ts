@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DRAFT, DRAFT_DATE, DRAFT_PDF, VECTOR_COUNT } from './site.ts';
+import { DRAFT, DRAFT_DATE, DRAFT_PDF, SITE_URL, VECTOR_COUNT } from './site.ts';
 
 const root = new URL('../../../', import.meta.url);
 
@@ -19,4 +19,11 @@ test('the site presents the current draft and vector count', () => {
 test('the PDF the site links to is the one ietf/ builds', () => {
 	const source = DRAFT_PDF.replace(/\.pdf$/, '.tex');
 	assert.ok(readFileSync(new URL(`ietf/${source}`, root), 'utf8').includes('\\documentclass'));
+});
+
+test('the specification, the crate and the citation name the address the site is published at', () => {
+	const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
+	assert.ok(read('SPEC.md').includes(`| Latest version | ${SITE_URL}/spec/ |`));
+	assert.ok(read('rust/Cargo.toml').includes(`homepage = "${SITE_URL}/"`));
+	assert.ok(read('CITATION.cff').includes(`url: "${SITE_URL}/"`));
 });
