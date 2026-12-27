@@ -24,6 +24,8 @@ serde = { version = "1.0.140", optional = true, default-features = false }
 
 [dev-dependencies]
 postcard = { version = "1", default-features = false, features = ["use-std"] }
+# The crate docs' example derives; no other dependency can be relied on to enable it.
+serde = { version = "1.0.140", features = ["derive"] }
 serde_json = "1"
 serde_test = "1"
 
