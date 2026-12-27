@@ -32,8 +32,8 @@
 		<span class="label">T32 · Draft {DRAFT} · Participation</span>
 		<h1>Participate</h1>
 		<p class="lede">
-			T32 is a draft. Before it can become a standard, people other than its author need to read it,
-			build it and report what's wrong with it. This page explains how to take part and what happens next.
+			T32 is a draft. To become a standard, it needs people other than its author to read it, implement
+			it and report what's wrong.
 		</p>
 	</header>
 
@@ -63,9 +63,8 @@
 		</ol>
 
 		<p>
-			The draft is complete enough to implement and test against, but it isn't final. Any part may change
-			before version 1.0. Every change is made in public, with the reason for it, and listed in Appendix D
-			of the <a href={resolve('spec/')}>specification</a>.
+			The draft is complete enough to implement, but any part may change before version 1.0. Every
+			change is made in public, with its reason, and listed in Appendix D of the <a href={resolve('spec/')}>specification</a>.
 		</p>
 
 		<h2 id="ways"><span class="secno">2</span>Ways to take part</h2>
@@ -75,24 +74,22 @@
 			<dd>
 				Read the <a href={resolve('spec/')}>specification</a> as if you had to implement it from the text alone.
 				If anything is unclear, missing or wrong, <a href="https://github.com/serre-ai/t32/issues/new/choose">report it</a>.
-				That includes any sentence two careful readers could take to mean different things.
+				That includes any sentence that can be read two ways.
 			</dd>
 			<dt>Weigh in</dt>
 			<dd>
-				The questions below haven't been decided yet. What you've seen in your own systems is the most
-				useful input. Post it in <a href={discussions}>Discussions</a>.
+				The questions below are undecided. Evidence from your own systems helps most. Post it in <a href={discussions}>Discussions</a>.
 			</dd>
 			<dt>Implement it</dt>
 			<dd>
 				Load the <a href="https://github.com/serre-ai/t32/blob/main/vectors/t32-vectors.json">conformance vectors</a>,
 				make them pass in your language, and add your implementation to the list. Version 1.0 needs at
-				least three implementations written independently.
+				least three independent ones.
 			</dd>
 			<dt>Help govern it</dt>
 			<dd>
-				A working group made up of active implementers and reviewers will take over the project. If you'd
-				like to be part of it, say so in <a href={discussions}>Discussions</a>. Knowing who is interested
-				helps decide how the group is set up.
+				A working group of active implementers and reviewers will take over the project. To be part of
+				it, say so in <a href={discussions}>Discussions</a>. 
 			</dd>
 		</dl>
 
@@ -131,6 +128,8 @@
 		list-style: none;
 		padding: 0;
 		margin: var(--s5) 0 var(--s5);
+		/* The full column, not the text measure: six steps need the width for their longest word. */
+		max-width: none;
 		display: grid;
 		/* One column per step, however many there are. */
 		grid-auto-flow: column;
@@ -215,7 +214,7 @@
 		color: var(--ink);
 	}
 
-	@media (max-width: 700px) {
+	@media (max-width: 800px) {
 		.track {
 			grid-auto-flow: row;
 			grid-template-columns: 1fr;

@@ -21,7 +21,7 @@
 	<div class="main">
 		<dl class="pairs">
 			<dt><a href={resolve('/')}>Overview</a></dt>
-			<dd>What T32 is, in a few minutes.</dd>
+			<dd>What T32 is and how it works.</dd>
 			<dt><a href={resolve('playground/')}>Playground</a></dt>
 			<dd>Type a date or a stamp and see what it means.</dd>
 			<dt><a href={resolve('spec/')}>Specification</a></dt>

@@ -27,16 +27,14 @@ G0S7            the 12-day span that contains it
 
 ## Status
 
-T32 is a draft specification, published for public review. It is complete enough to implement and test against, and it will not be frozen until it has been read widely, implemented independently and questioned properly. The path to version 1.0, and from there to a working group, is set out in [GOVERNANCE.md](GOVERNANCE.md).
+T32 is a draft specification, published for public review. It is complete enough to implement and test against. It will not be frozen until other people have read it, implemented it and reported what is wrong. [GOVERNANCE.md](GOVERNANCE.md) sets out the path to version 1.0 and a working group.
 
 ## Taking part
 
-T32 is at the stage where a careful reader changes the most. You are welcome to:
-
-- **Question it.** Report anything ambiguous or wrong as an [issue](https://github.com/serre-ai/t32/issues/new/choose). A sentence that can be read two ways is worth reporting.
-- **Discuss the open questions.** Appendix C of the specification lists what is still undecided, from the epoch to letter case. Views are sought in [Discussions](https://github.com/serre-ai/t32/discussions).
+- **Question it.** Report anything ambiguous or wrong as an [issue](https://github.com/serre-ai/t32/issues/new/choose). That includes any sentence that can be read two ways.
+- **Discuss the open questions.** Appendix C of the specification lists what is still undecided, from the epoch to letter case. Say what you think in [Discussions](https://github.com/serre-ai/t32/discussions).
 - **Implement it.** Pass the vectors in your language and add yourself to [IMPLEMENTATIONS.md](IMPLEMENTATIONS.md). Three independent implementations are a condition of version 1.0.
-- **Help govern it.** If you would serve on a future T32 working group, say so. Interest expressed now shapes the charter later.
+- **Help govern it.** If you would serve on a T32 working group, say so in [Discussions](https://github.com/serre-ai/t32/discussions).
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the mechanics. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 

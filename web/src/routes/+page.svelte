@@ -30,11 +30,11 @@
 		<span class="label">T32 · Draft {DRAFT}</span>
 		<h1>A compact universal timestamp</h1>
 		<p class="lede">
-			T32 writes any moment as eight characters: a count of atomic seconds since 2000, in base32.
-			Fewer characters name a longer span, more name finer time, and sorting the text sorts the times.
+			T32 writes any moment as eight characters: atomic seconds since 2000, in base32. Drop characters
+			for a longer span, add them for finer time. Sorting the text sorts the times.
 		</p>
 		<p class="cta">
-			<a class="btn primary" href={resolve('playground/')}>Try it in the playground</a>
+			<a class="btn primary" href={resolve('playground/')}>Open the playground</a>
 			<a class="btn" href={resolve('spec/')}>Read the specification</a>
 		</p>
 	</header>
@@ -59,17 +59,16 @@
 
 		<ol class="steps">
 			<li>
-				<strong>Count.</strong> Take the instant as seconds of International Atomic Time (TAI) since the
-				start of 2000. TAI is the atomic time scale that UTC is derived from, and it has no leap seconds,
-				so every second is the same length.
+				<strong>Count.</strong> Take the seconds of International Atomic Time (TAI) since the start of
+				2000. TAI is the time scale UTC is derived from, without the leap seconds.
 			</li>
 			<li>
-				<strong>Offset.</strong> Add {@html data.math.bias} seconds, about 17,400 years, so that earlier dates are
-				positive too and still sort in order.
+				<strong>Offset.</strong> Add {@html data.math.bias} seconds, about 17,400 years, so that earlier
+				dates are positive too and sort in order.
 			</li>
 			<li>
 				<strong>Write.</strong> Write the result in Crockford base32, five bits to a character. Eight
-				characters count whole seconds; each character added is 32 times finer, each one removed 32 times
+				characters count whole seconds. Each one added is 32 times finer; each one removed, 32 times
 				coarser.
 			</li>
 		</ol>
@@ -86,9 +85,9 @@
 		</div>
 
 		<p>
-			Shorten it to <span class="data">{format(coarse)}</span> and it names the 12 days that contain that
-			second. Each character narrows the span before it by a factor of 32; the
-			<a href={resolve('playground/')}>playground</a> shows the same steps for any date.
+			Shorten it to <span class="data">{format(coarse)}</span> and it names the 12 days that contain
+			that second. The
+			<a href={resolve('playground/')}>playground</a> shows these steps for any date.
 		</p>
 
 		<ZoomFigure stamp={worked.stamp} />
@@ -97,13 +96,13 @@
 
 		<dl class="pairs">
 			<dt>Length is resolution</dt>
-			<dd>Drop characters for a coarser span, add them for finer time. A stamp stands for a span of time: G0S7 is 12 days, and G0S7G6B1 is one whole second.</dd>
+			<dd>A stamp stands for a span of time: G0S7 is 12 days, and G0S7G6B1 is one second.</dd>
 			<dt>Text order is time order</dt>
-			<dd>Sorting stamps as plain text puts them in time order, so every stamp that starts with a given prefix falls in one range.</dd>
+			<dd>Stamps sorted as plain text are in time order, and all stamps with a given prefix fall in one range.</dd>
 			<dt>Uniform seconds</dt>
-			<dd>T32 counts TAI, which has no leap seconds. From 1961 on, the difference of two stamps is the time elapsed between them.</dd>
+			<dd>TAI has no leap seconds. From 1961 on, the difference of two stamps is the time elapsed between them.</dd>
 			<dt>Exact and stable</dt>
-			<dd>Converting from UTC uses the full leap-second table with no rounding, and a stamp written today will mean the same thing in the future.</dd>
+			<dd>Conversion from UTC uses the full leap-second table, with no rounding. A stamp never changes its meaning.</dd>
 		</dl>
 
 		<h2>Compared</h2>
@@ -127,9 +126,8 @@
 
 		<p>
 			T32 is a draft, published for public review. It is complete enough to implement and test against.
-			It won't be frozen until other people have read it, written their own implementations and reported
-			what's wrong with it. The <a href={resolve('participate/')}>participation page</a> explains how to
-			send comments and what happens to them.
+			It won't be frozen until other people have read it, implemented it and reported what's wrong. The <a href={resolve('participate/')}>participation page</a> says
+			how to comment and what happens next.
 		</p>
 
 		<h2>Where to begin</h2>
@@ -138,9 +136,9 @@
 			<dt><a href={resolve('playground/')}>Playground</a></dt>
 			<dd>Type a date or a stamp and see what it means.</dd>
 			<dt><a href={resolve('docs/')}>Guide</a></dt>
-			<dd>Reading stamps, choosing a length, storing them in SQL, the Rust and TypeScript libraries, and common questions.</dd>
+			<dd>Choosing a length, storing stamps in SQL, the Rust and TypeScript libraries, common questions.</dd>
 			<dt><a href={resolve('spec/')}>Specification</a></dt>
-			<dd>The normative text: definitions, grammar, conversion from UTC and test vectors.</dd>
+			<dd>Definitions, grammar, conversion from UTC and test vectors.</dd>
 			<dt><a href={resolve('tables/')}>Tables</a></dt>
 			<dd>The alphabet, eras, prefixes by year, durations and leap seconds.</dd>
 			<dt><a href={resolve('participate/')}>Participate</a></dt>
