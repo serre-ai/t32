@@ -13,7 +13,7 @@
 		<span class="label">T32 · Draft {DRAFT} · Guide (informative)</span>
 		<h1>Guide</h1>
 		<p class="lede">
-			How to use T32 in practice. If this guide and the <a href={resolve('spec/')}>specification</a>
+			How to use T32. Where this guide and the <a href={resolve('spec/')}>specification</a>
 			disagree, the specification is right.
 		</p>
 	</header>

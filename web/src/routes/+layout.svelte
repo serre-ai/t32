@@ -43,7 +43,7 @@
 	<div class="cols">
 		<div>
 			<p class="label">T32</p>
-			<p>A compact universal timestamp. Draft {DRAFT}, published for public review.</p>
+			<p>A compact universal timestamp. Draft {DRAFT}, for public review.</p>
 			<p><a href={resolve('spec/')}>Specification</a> · <a href="{resolve('/')}{DRAFT_PDF}" type="application/pdf">PDF</a></p>
 		</div>
 		<div>
