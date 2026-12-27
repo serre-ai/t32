@@ -131,6 +131,8 @@
 		list-style: none;
 		padding: 0;
 		margin: var(--s5) 0 var(--s5);
+		/* The full column, not the text measure: six steps need the width for their longest word. */
+		max-width: none;
 		display: grid;
 		/* One column per step, however many there are. */
 		grid-auto-flow: column;
@@ -215,7 +217,7 @@
 		color: var(--ink);
 	}
 
-	@media (max-width: 700px) {
+	@media (max-width: 800px) {
 		.track {
 			grid-auto-flow: row;
 			grid-template-columns: 1fr;

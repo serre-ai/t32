@@ -95,7 +95,7 @@
 	}
 	@media (max-width: 600px) {
 		.grid {
-			grid-template-columns: 5.25rem minmax(0, 1fr) 5rem;
+			grid-template-columns: 5.25rem minmax(0, 1fr) max-content;
 			column-gap: var(--s2);
 		}
 		.bar i {
