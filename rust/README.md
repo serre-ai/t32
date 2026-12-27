@@ -48,7 +48,8 @@ The types:
 | [`Error`](https://docs.rs/t32/latest/t32/enum.Error.html) | The one error type. |
 
 With the `serde` feature, every type serializes: human-readable formats get
-the exact, sortable text forms, and compact formats get integers.
+the exact, sortable text forms, and compact formats get integers. serde 1.0.230
+and later need Rust 1.71, so on Rust 1.70 hold serde at 1.0.229 or earlier.
 
 ```toml
 [dependencies]

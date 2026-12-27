@@ -11,7 +11,7 @@
 		MAX_LEN, fromUnixMs, fromFx, unixNsToFx, truncate, contains, format, formatDuration, durationBetween,
 		durationToNs, unitSeconds, maxLengthFor, type Stamp
 	} from '$lib/t32';
-	import { readInput, errorText, describe, encode, humanSpan, secondsString, type Input } from '$lib/describe';
+	import { readInput, errorText, describe, encode, humanSpan, localTime, secondsString, type Input } from '$lib/describe';
 
 	let { data } = $props();
 
@@ -117,7 +117,7 @@
 	const local = $derived.by(() => {
 		if (!mounted || !d || d.startUnixMs === null) return '';
 		try {
-			return new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'long' }).format(new Date(d.startUnixMs));
+			return localTime(d.startUnixMs);
 		} catch {
 			return '';
 		}

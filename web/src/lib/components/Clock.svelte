@@ -42,7 +42,7 @@
 		<span class="label">Now</span>
 		<span class="data now">{text.slice(0, 8)}<span class="muted">{text.slice(8)}</span></span>
 		{#if iso}<span class="muted">· {iso}</span>{/if}
-		<span class="muted">· each position divides the one before it by 32</span>
+		<span class="muted ratio">Each position divides the one before it by 32.</span>
 	</figcaption>
 </figure>
 
@@ -150,6 +150,10 @@
 	}
 	figcaption .label {
 		margin-right: var(--s1);
+	}
+	/* On its own line, so it reads the same at every width. */
+	.ratio {
+		flex-basis: 100%;
 	}
 	.nw {
 		white-space: nowrap;

@@ -27,6 +27,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The site's copy is plainer: shorter sentences, fewer slogans, and no jargon such as "rubber era" or "erratum" where an everyday word works.
 - The site's type follows one scale, 16px × 2^(n/5), so five steps double the size; headings, ledes, labels and figures each take a step of it. Muted text is darker, to hold 4.5:1 contrast, and tests now fail the build if a text colour falls below that.
 
+### Fixed
+
+- The crate's tests and its check on Rust 1.70 pass with serde 1.0.230, which itself needs Rust 1.71. The README says which serde to use on Rust 1.70.
+- In the playground, a time in your time zone names its era before 1 CE. It gave the year 13243 BCE as 13243.
+- On the Participate page, the steps from draft to standard no longer run into each other. On phones, the overview's enlargement figure fits the screen.
+
 ### Security
 
 - The site moves to SvelteKit 3, with Vite 8, vite-plugin-svelte 7, adapter-static 4 and TypeScript 6. This fixes two SvelteKit advisories (an XSS through an untrusted `cache-control` header in prerendered pages, and URL redirection through enhanced form submission) and one in `cookie`. The `deepmerge` advisory has no fixed release; it is reachable only at build time, through the site's own configuration.
