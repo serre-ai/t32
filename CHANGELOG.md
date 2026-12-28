@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- `web/src/lib/t32.ts` runs in Node without a build step. One constructor used syntax that Node cannot strip. The file now names its source and licence, so a copy keeps both.
+
 ## [0.3.1] - 2026-12-27
 
 T32 moves to a new address. The crate's code, the vectors and draft 0.3 do not change.

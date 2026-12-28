@@ -1,4 +1,9 @@
-// T32 in TypeScript: a single file with no dependencies. A port of rust/src/lib.rs
+// T32 in TypeScript: a single file with no dependencies.
+// https://github.com/serre-ai/t32
+// SPDX-FileCopyrightText: 2026 Oddur Sigurdsson
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// A port of rust/src/lib.rs
 // (informative; SPEC.md and its test vectors are normative), using BigInt.
 //
 // Three exact representations:
@@ -45,8 +50,10 @@ export type T32ErrorCode =
 	| 'too_fine';
 
 export class T32Error extends Error {
-	constructor(public code: T32ErrorCode) {
+	readonly code: T32ErrorCode;
+	constructor(code: T32ErrorCode) {
 		super(code);
+		this.code = code;
 	}
 }
 const fail = (code: T32ErrorCode): never => {
