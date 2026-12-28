@@ -1,19 +1,19 @@
 # Internet-Draft
 
-`draft-sigurdsson-t32-00.tex` is the T32 specification laid out as an IETF Internet-Draft, following the structure of RFC 9562. Its requirements are those of draft 0.3 of [SPEC.md](../SPEC.md) (tag `spec-draft-0.3`), restated in full; a difference between the two is a defect in one of them. The motivation, terminology, figures and worked example are informative additions for IETF readers. Unlike SPEC.md, it makes only its own vector tables normative, because an Internet-Draft carries its normative content itself.
+`draft-sigurdsson-t32-01.tex` is the T32 specification laid out as an IETF Internet-Draft, following the structure of RFC 9562. Its requirements are those of draft 0.4 of [SPEC.md](../SPEC.md) (tag `spec-draft-0.4`), restated in full; a difference between the two is a defect in one of them. The motivation, terminology, figures and worked example are informative additions for IETF readers. Unlike SPEC.md, it makes only its own vector tables normative, because an Internet-Draft carries its normative content itself.
 
-The PDF is built with every deploy and published at <https://serre-ai.github.io/t32/draft-sigurdsson-t32-00.pdf>, linked from the site's Specification page. `scripts/task build` builds it with [tectonic](https://tectonic-typesetting.github.io) into `web/static/`.
+The PDF is built with every deploy and published at <https://serre-ai.github.io/t32/draft-sigurdsson-t32-01.pdf>, linked from the site's Specification page. `scripts/task build` builds it with [tectonic](https://tectonic-typesetting.github.io) into `web/static/`.
 
 To build it with TeX Live instead, run `pdflatex` three times: the second pass places the table of contents, the third corrects its page numbers.
 
 ```sh
 cd ietf
-for pass in 1 2 3; do pdflatex draft-sigurdsson-t32-00.tex; done
+for pass in 1 2 3; do pdflatex draft-sigurdsson-t32-01.tex; done
 ```
 
-## Links
+## Revisions
 
-`-00` names the repository's first home, `github.com/oddurs/t32`. A numbered revision is not edited, and GitHub redirects those links for as long as no new repository takes the old name. The next revision, `-01`, names `github.com/serre-ai/t32`.
+A numbered revision is not edited after its draft is tagged. A new draft of SPEC.md gets the next number, and the old file stays in the repository's history. `-00` restates draft 0.3 and names the repository's first home, `github.com/oddurs/t32`; `-01` restates draft 0.4 and names `github.com/serre-ai/t32`.
 
 ## Submitting
 

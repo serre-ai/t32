@@ -14,9 +14,9 @@
 	];
 
 	const track = [
-		{ name: 'Draft 0.1', when: '2026-10-30', what: 'First public draft.', state: 'done' },
-		{ name: 'Draft 0.2', when: '2026-10-31', what: 'Complete enough to implement. Public review opened.', state: 'done' },
-		{ name: 'Draft 0.3', when: '2026-11-01', what: 'Fixes from the first review.', state: 'current' },
+		{ name: 'Drafts 0.1, 0.2', when: 'October 2026', what: 'Complete enough to implement. Public review opened.', state: 'done' },
+		{ name: 'Draft 0.3', when: '2026-11-01', what: 'Fixes from the first review.', state: 'done' },
+		{ name: 'Draft 0.4', when: '2026-12-28', what: 'Says what a stamp contains.', state: 'current' },
 		{ name: 'Review', when: 'Open', what: 'Open questions settled, and three implementations passing.', state: '' },
 		{ name: 'Version 1.0', when: 'After 60 days', what: 'Core rules fixed. Stamps keep their meaning.', state: '' },
 		{ name: 'Working group', when: 'With 1.0', what: 'A group of implementers and reviewers takes over.', state: '' }

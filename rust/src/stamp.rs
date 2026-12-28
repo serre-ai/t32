@@ -57,6 +57,9 @@ impl Stamp {
 
     /// The stamp of `len` characters (1 to 16) that contains `instant`.
     ///
+    /// When `instant` is a clock's reading, the event itself can fall just after
+    /// the stamp ends: a clock that truncates reads up to one of its ticks early.
+    ///
     /// Use no more characters than the source resolves; [`Stamp::max_len`]
     /// gives the limit.
     ///
@@ -83,6 +86,9 @@ impl Stamp {
     }
 
     /// The canonical (one-second) stamp for the current time.
+    ///
+    /// A stamp carries no status. [`Instant::is_provisional`] on its start says
+    /// whether the clock is past the leap-second table's expiry.
     ///
     /// # Errors
     ///
@@ -489,6 +495,28 @@ mod tests {
                 assert_eq!(inside, p.contains(*s), "{s} in {p}, bound {bound:?}");
             }
         }
+    }
+
+    #[test]
+    fn a_stamp_contains_the_reading_but_not_always_the_event() {
+        // SPEC.md, Readings and events: a millisecond clock that truncates.
+        let tick = 1_000_000i128;
+        let (mut events, mut missed) = (0, [0, 0]);
+        for event in (0..1_000 * tick).step_by(9_973) {
+            let reading = Instant::from_tai_nanos(event / tick * tick).unwrap();
+            let event = Instant::from_tai_nanos(event).unwrap();
+            events += 1;
+            for (len, missed) in [9, 10].into_iter().zip(&mut missed) {
+                let s = Stamp::new(reading, len).unwrap();
+                assert!(s.contains_instant(reading));
+                let bound = s.end().unwrap() + Duration::from_nanos(tick).unwrap();
+                assert!(s.start() <= event && event < bound);
+                *missed += i32::from(!s.contains_instant(event));
+            }
+        }
+        let share = |n: i32| f64::from(n) / f64::from(events);
+        assert!((share(missed[0]) - 1.0 / 80.0).abs() < 0.002, "length 9");
+        assert!((share(missed[1]) - 0.5).abs() < 0.02, "length 10");
     }
 
     #[test]
