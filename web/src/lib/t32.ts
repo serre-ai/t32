@@ -546,7 +546,11 @@ export function fxToUtcStringExact(fx: bigint, minDigits = 0): string {
 	return `${p.date}T${p.time}${f ? '.' + f : ''}Z`;
 }
 
-/** Encode a JavaScript millisecond timestamp (Unix time). Lengths above 10 overstate a 1 ms source. */
+/**
+ * Encode a JavaScript millisecond timestamp (Unix time). Lengths above 10 overstate a 1 ms source.
+ * The stamp carries no status: fxIsProvisional(startFx(stamp)) says whether it lies past
+ * the leap-second table's expiry.
+ */
 export function fromUnixMs(ms: number, len = CANONICAL_LEN): Stamp {
 	if (!Number.isFinite(ms)) fail('out_of_range');
 	checkLen(len);

@@ -28,7 +28,7 @@ To try one, open the [playground](/playground/). To implement one, read the [spe
 | Databases, distributed tracing | 12 | ≈ 1 µs |
 | Hardware and network timestamps | 14 | ≈ 1 ns |
 
-Never use more characters than your source resolves: a millisecond clock gives at most 10, a nanosecond clock at most 14. Keep one length per field: mixed lengths sort correctly, but a fixed width makes equality and indexing simple.
+Never use more characters than your source resolves: a millisecond clock gives at most 10, a nanosecond clock at most 14. A stamp contains what the clock read. A clock that rounds down reads a little early, so the event itself can fall just after the stamp ends, by less than one tick of the clock. Keep one length per field: mixed lengths sort correctly, but a fixed width makes equality and indexing simple.
 
 ## Storing
 
@@ -77,7 +77,7 @@ fxToUtcString(endFx(s));              // '2026-10-31T03:13:01Z'
 formatDuration(durationBetween(parse('G0S7'), s));   // '+G6B1' (exact)
 ```
 
-`Date.now()` is Unix time, so `fromUnixMs` applies the leap-second table. `parse` rejects whitespace: trim it first.
+`Date.now()` is Unix time, so `fromUnixMs` applies the leap-second table. The table expires on 2027-06-28; for later times, `fxIsProvisional(startFx(s))` is true. `parse` rejects whitespace: trim it first.
 
 ## Using the Rust crate
 

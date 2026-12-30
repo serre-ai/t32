@@ -11,6 +11,10 @@
 //! | [`Duration`] | canonical text, `"+2MC0"` | `i128` units of 2⁻⁴⁰ s |
 //! | [`UtcDateTime`] | RFC 3339, `"2016-12-31T23:59:60Z"` | the same string |
 //!
+//! An [`Instant`]'s 16 characters are its exact value, not a claim about the
+//! clock it came from (SPEC.md, Exact instants). To record a time at its source's
+//! resolution, serialize a [`Stamp`].
+//!
 //! Deserializing validates exactly as parsing and the constructors do, so a
 //! value that arrives is always a valid one.
 //!

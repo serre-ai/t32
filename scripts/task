@@ -72,7 +72,7 @@ build)
 		echo "scripts/task: building ietf/ needs tectonic: https://tectonic-typesetting.github.io" >&2
 		exit 1
 	}
-	quiet tectonic --chatter minimal --outdir web/static ietf/draft-sigurdsson-t32-00.tex
+	quiet tectonic --chatter minimal --outdir web/static ietf/draft-sigurdsson-t32-01.tex
 	step "site build"
 	web_deps
 	quiet in_web npm run build

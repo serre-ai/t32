@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Document | T32 specification, draft 0.3 |
-| Date | 2026-11-01 |
+| Document | T32 specification, draft 0.4 |
+| Date | 2026-12-28 |
 | Editor | Oddur Sigurdsson ([@oddurs](https://github.com/oddurs)) |
 | Latest version | https://serre-ai.github.io/t32/spec/ |
 | Source and history | https://github.com/serre-ai/t32 |
@@ -13,13 +13,13 @@
 
 T32 writes any moment as 8 base32 characters: a count of atomic (TAI) seconds since the start of 2000, offset so the past encodes too. 2026-10-31 03:13:00 UTC is `G0S7G6B1`.
 
-A stamp's length is its resolution. Drop characters for a coarser span, append characters for finer time; every stamp names an interval, never a false instant. Byte-wise sorting is time order, and a prefix is a range query.
+A stamp's length is its resolution. Drop characters for a coarser span, append characters for finer time; every stamp names an interval, not a point. Byte-wise sorting is time order, and a prefix is a range query.
 
 The canonical 8-character form covers 15,423 BCE to 19,421 CE at one-second resolution.
 
 ## Status of this document
 
-This is draft 0.3 of the T32 specification, published for public review. It is complete enough to implement and to test against, and it is not yet frozen: any part may change before version 1.0. Changes are made in the open, each with its reason, and are listed in Appendix D. Each draft is tagged in the repository as `spec-draft-<number>`, so a draft number always names one fixed text.
+This is draft 0.4 of the T32 specification, published for public review. It is complete enough to implement and to test against, and it is not yet frozen: any part may change before version 1.0. Changes are made in the open, each with its reason, and are listed in Appendix D. Each draft is tagged in the repository as `spec-draft-<number>`, and the tag fixes its requirements: a normative change always gets a new number. Links and formatting may be corrected under the same number.
 
 Comments are welcome from anyone. They are most useful when specific: a sentence that can be read two ways, a vector that seems wrong, a use the format serves badly. Appendix C lists the questions the editor considers open; views on them are particularly sought. How comments become changes, and the path from this draft to version 1.0 and to a working group, is set out in [GOVERNANCE.md](GOVERNANCE.md).
 
@@ -49,7 +49,7 @@ T32 aims to be the shortest unambiguous, sortable and physically uniform name fo
 1. **Uniform.** From 1961 onward, a T32 second is an SI second of TAI, and subtracting two stamps gives elapsed time. (Before 1961, T32 follows Universal Time; see Converting from UTC.)
 2. **Compact.** 8 characters at one second, against 20 for RFC 3339 (`2026-10-31T03:13:00Z`).
 3. **Sortable.** Byte-wise order of canonical text is time order.
-4. **Honest resolution.** A stamp's length states the resolution of the record.
+4. **Stated resolution.** A stamp's length states the resolution of the record.
 5. **Hierarchical.** Every prefix is a valid, coarser stamp that contains the longer one.
 6. **Human-safe.** Case-insensitive, without the most confusable letters, and fewer accidental words.
 7. **Stable.** A stamp always denotes the same interval of the T32 time scale. It never needs to change.
@@ -133,8 +133,8 @@ A stamp of length n and value V denotes the half-open interval of the T32 time s
 [ E − B + V · 32^(8−n),   E − B + (V+1) · 32^(8−n) )
 ```
 
-- **Start** is the earliest instant the stamp can mean. Sorting and range queries use it.
-- **Midpoint** is the best single estimate when one instant is required.
+- **Start** is the earliest instant that encodes to the stamp. Sorting and range queries use it.
+- **Midpoint** is the best single estimate of the encoded instant when one is required.
 - **Containment.** Stamp A contains stamp B exactly when A is a prefix of B.
 - **No partial overlap.** Two stamps are nested or disjoint; there is no third case.
 - **Trailing zeros carry meaning.** `G0S7G6B1` and `G0S7G6B10` are different stamps; the second is one thirty-second of the first.
@@ -151,7 +151,7 @@ Byte-wise comparison of canonical stamps orders them by start, and on equal star
 
 ## Length and resolution
 
-Length records the resolution of the record: the width of the interval in which the instant is stated to lie. It does not describe the accuracy of the clock that produced it.
+Length records the resolution of the record: the width of the interval that holds the encoded instant. That instant is what the source reported, its **reading**. Length does not describe the accuracy of the clock that produced it.
 
 | Length | Unit (exact) | Unit (approx.) | Example | Typical source |
 | --- | --- | --- | --- | --- |
@@ -169,6 +169,10 @@ Length records the resolution of the record: the width of the interval in which 
 | 16 | $2^{-40}$ s | 0.909 ps | | Picoseconds |
 
 Odd lengths are valid. A source's resolution $r$ is the unit in which it reports time, such as 1 ns for a POSIX `timespec`, not the accuracy of the clock behind it. An encoder MUST NOT emit a stamp longer than the longest length $n$ with $u(n) > r/\sqrt{32}$: the length whose unit is nearest $r$ on a logarithmic scale, the shorter where two are equally near. In integers, $n$ is the longest length with $32 \cdot u(n)^2 > r^2$. A millisecond clock therefore yields at most 10 characters, a nanosecond clock at most 14. Encoders SHOULD use one fixed length per field.
+
+**Readings and events.** A stamp contains the reading, and not always the event. A source that truncates to its resolution $r$ reports a time up to $r$ before the event, so the event lies in $[\text{start}, \text{start} + u(n) + r)$, which runs past the end of the stamp. With a millisecond clock at length 10, about half of all events fall after the end of their stamp, by less than 1 ms. A shorter stamp makes this rarer (about 1 in 80 at length 9) but does not rule it out. To find every event in a span by its true time, widen the start of the search by $r$.
+
+**Exact instants.** The limit on length applies to a stamp that records a source's time. A stamp of length 16 can also carry an instant's exact value from one program to another, since every biased time held in units of $2^{-40}$ s is one such stamp. Its length then says nothing about a source. A format that uses length 16 in this way MUST document that its values are exact instants.
 
 ## Durations
 
@@ -188,6 +192,7 @@ A duration is a signed whole number of $2^{-40}$ s, written exactly as a sign, b
 - **Stamp − stamp.** B − A is start(B) − start(A), exactly. The difference of the instants that B and A stand for lies within (−u(A), +u(B)) of it.
 - **Range.** Implementations MUST reject a duration whose magnitude reaches $2^{40}$ s.
 - **Stamp + duration.** Add the duration to the stamp's start, then floor to the stamp's own length. If the result leaves $[0, 2^{40})$ s, the operation MUST fail.
+- **Order.** Durations do not sort as text: `+10` comes before `+2`, and every positive duration before every negative one. Compare their values.
 - Durations are SI seconds. `+2MC0` is 86,400 s even across a leap second; a civil day is a calendar notion.
 
 ## Converting from UTC
@@ -228,14 +233,14 @@ Before 1961-01-01, ΔAT is defined as 0 and the label is read as Universal Time 
 
 In Resolution 5 of October 2026, the 28th CGPM decided that UTC becomes continuous on 2027-05-20, allowing |UT1 − UTC| to reach 3,600 s [CGPM 2026]. IERS Bulletin C 72 announced no leap second for 2026-12-31. No further step in ΔAT is therefore expected: Appendix A is expected to be final, with ΔAT = 37 s for every label from 2017-01-01.
 
-- A table carries an expiry date: Appendix A expires at 2027-06-28T00:00:00Z, as does the `leap-seconds.list` it reproduces. Converting a label at or after the expiry of the table in use, in either direction, is **provisional**. A converter MUST return that status with the result, and MUST NOT fail a conversion for it alone. The status belongs to the conversion, not to the stamp.
+- A table carries an expiry date: Appendix A expires at 2027-06-28T00:00:00Z, as does the `leap-seconds.list` it reproduces. Converting a label at or after the expiry of the table in use, in either direction, is **provisional**. A converter MUST let its caller learn that status, either with the result or by a separate query on the label or instant, and MUST document how. It MUST NOT fail a conversion for that status alone. The status belongs to the conversion, not to the stamp.
 - Converters SHOULD be able to report which table they used, identified by its expiry date.
 - If UTC is ever stepped again, Appendix A gains rows in a new version of this document. Stamps already issued keep their meaning; only conversions of later labels change.
 
 ### TAI clocks, smeared clocks and stepped clocks
 
 - A converter MAY read TAI directly, for example Linux `CLOCK_TAI`, where t − E = `CLOCK_TAI` − 946684800 s. It MUST first confirm that the kernel's TAI offset equals ΔAT from its own table (on Linux, `adjtimex()` reports it as `tai`, which must be 37). An unset offset is 0, and a stale one is wrong by a whole second or more.
-- Around a leap second, some clocks smear it across many hours and others repeat a second. Readings from those windows can be up to 1 s from the label they claim. An encoder SHOULD undo a known smear before encoding. Otherwise, stamps from the window are not guaranteed to contain the true instant, and SHOULD be marked as such by the application.
+- Around a leap second, some clocks smear it across many hours and others repeat a second. Readings from those windows can be up to 1 s from the label they claim. An encoder SHOULD undo a known smear before encoding. Otherwise, stamps from the window can be wrong by up to 1 s, and SHOULD be marked as such by the application.
 
 ## Text form, display and parsing
 
@@ -269,7 +274,7 @@ In binary, a stamp is its value V as an unsigned integer. The length is not stor
 
 ## Versioning
 
-This document is draft 0.3. Until version 1.0, any part may change. From 1.0, Definitions, Encoding, Decoding, the grammar and the reading of labels before 1961 are frozen; later versions may only add, for example rows in Appendix A. A stamp carries no version, and its meaning never changes.
+This document is draft 0.4. Until version 1.0, any part may change. From 1.0, Definitions, Encoding, Decoding, the grammar and the reading of labels before 1961 are frozen; later versions may only add, for example rows in Appendix A. A stamp carries no version, and its meaning never changes.
 
 ## Security and privacy considerations
 
@@ -499,7 +504,7 @@ These are the questions the editor considers open before version 1.0. Each state
 
 **C.3 Before 1961.** Labels before 1961 are read as Universal Time, which keeps stamps stable but makes elapsed time non-physical across centuries. The alternative is to apply a ΔT model, which is physical but changes stamps whenever the model is revised. The current position favours stability. Users of historical or astronomical data are invited to say which they would rather have. The reading of these labels is frozen at version 1.0, so this question closes then.
 
-**C.4 The resolution rule.** An encoder may use the length whose unit is nearest its source's resolution on a logarithmic scale ($u(n) > r/\sqrt{32}$), so a stamp can claim up to $\sqrt{32}$ (about 5.7) times more resolution than its source has. The stricter alternative is the longest length whose unit is no finer than the source, which gives 9 for a millisecond clock instead of 10. The current position prefers the familiar lengths 8, 10, 12 and 14 for seconds, milliseconds, microseconds and nanoseconds.
+**C.4 The resolution rule.** An encoder may use the length whose unit is nearest its source's resolution on a logarithmic scale ($u(n) > r/\sqrt{32}$), so a stamp can claim up to $\sqrt{32}$ (about 5.7) times more resolution than its source has, and the event often falls just after the stamp ends (see Length and resolution). The stricter alternative is the longest length whose unit is no finer than the source. For a millisecond clock that is 9 instead of 10: about 99% of stamps then contain the event, but each is 31 ms wide, so most of what the clock measured is lost. The current position keeps the measurement, prefers the familiar lengths 8, 10, 12 and 14 for seconds, milliseconds, microseconds and nanoseconds, and states the bound on the event instead.
 
 **C.5 Letter case.** Canonical stamps are uppercase. Lowercase reads better in URLs and file names, and some systems fold case. Since parsing is case-insensitive, the question is only which form is canonical. The current position is uppercase, as in Crockford base32.
 
@@ -510,6 +515,15 @@ These are the questions the editor considers open before version 1.0. Each state
 **C.8 Other time scales.** TAI suits clocks on Earth. Lunar and Martian time scales are being defined, and a T32 profile for one of them would need its own epoch and conversion. The current position is to leave the format TAI-only and to define profiles, if any, in separate documents.
 
 ## Appendix D: Change history
+
+**Draft 0.4, 2026-12-28.** Clarifications from a technical review of draft 0.3; no stamp, length or vector value changes.
+- A stamp contains its source's reading. The text no longer implies that it always contains the event, and it bounds where the event can lie.
+- The limit on length applies to stamps that record a source's time. A length-16 stamp may carry an exact instant, if the format documents it.
+- Provisional status may be returned with a result or by a separate query. Draft 0.3 required it in the result, which neither implementation did.
+- Durations do not sort as text.
+- A draft's tag fixes its requirements; links and formatting may be corrected under the same number.
+- The vectors file no longer says that a row's length follows from the digits written in its label.
+- C.4 records what the stricter resolution rule would gain and cost.
 
 **Draft 0.3, 2026-11-01.** Errata and clarifications from a review of draft 0.2; no stamp changes meaning.
 - Text and vectors are both normative, and the text decides where they disagree.

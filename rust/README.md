@@ -4,7 +4,7 @@ its resolution, every stamp names an interval, text order is time order, and a
 prefix is a range query.
 
 This crate is the reference implementation of the
-[T32 specification](https://github.com/serre-ai/t32/blob/main/SPEC.md) (draft 0.3).
+[T32 specification](https://github.com/serre-ai/t32/blob/main/SPEC.md) (draft 0.4).
 It has no required dependencies, uses no `unsafe`, builds on Rust 1.70 and
 later, and does all of its arithmetic exactly in integers, rounding once,
 where the spec says to.

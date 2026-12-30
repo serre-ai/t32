@@ -18,7 +18,7 @@ __pycache__/
 /ietf/*.out
 /ietf/*.toc
 /ietf/*.pdf
-/web/static/draft-sigurdsson-t32-00.pdf
+/web/static/draft-sigurdsson-t32-01.pdf
 
 # Python environment for tools/mark.py
 /.venv/

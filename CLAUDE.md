@@ -42,7 +42,7 @@ Never name Claude, Anthropic, an AI or an assistant in a commit, PR, comment, do
 ## Invariants
 
 - **The vectors are generated.** Never edit `vectors/t32-vectors.json` by hand. Change `tools/oracle.py`, then `python3 tools/oracle.py --write vectors/t32-vectors.json`. Every vector, errors included, comes from the oracle.
-- **A normative change touches four places in one PR:** the text of `SPEC.md` with an entry in Appendix D; the oracle and the regenerated vectors; the Rust crate; the TypeScript port. Then bring `ietf/draft-sigurdsson-t32-00.tex` along: its BCP 14 keyword counts must match `SPEC.md`'s exactly.
+- **A normative change touches four places in one PR:** the text of `SPEC.md` with an entry in Appendix D; the oracle and the regenerated vectors; the Rust crate; the TypeScript port. Then bring `ietf/draft-sigurdsson-t32-01.tex` along: its BCP 14 keyword counts must match `SPEC.md`'s exactly.
 - **Error codes are the spec's names** (`empty`, `too_long`, `invalid_char`, `misplaced_hyphen`, `missing_sign`, `invalid_date`, `not_a_leap_second`, `removed_time`, `out_of_range`), reported in the spec's order: left to right for parsers; `invalid_date`, `not_a_leap_second`, `removed_time`, `out_of_range` for UTC labels.
 - **Arithmetic is exact.** No floating point in anything that decides a stamp, a length or a conversion; Rust uses integers, TypeScript BigInt, the oracle `Fraction`.
 - **The Guide's Rust example is a doctest.** `rust/src/lib.rs` compiles `web/src/content/docs.md` under `cfg(doctest)`. A Rust block there must compile; rustdoc's hidden `# ` lines are hidden on the site too.

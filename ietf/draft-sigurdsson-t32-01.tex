@@ -1,9 +1,9 @@
-% draft-sigurdsson-t32-00: T32 as an Internet-Draft.
+% draft-sigurdsson-t32-01: T32 as an Internet-Draft.
 %
 % Laid out like an IETF Internet-Draft (header block, boilerplate, running
 % header and footer, BCP 14 language, Security and IANA sections, split
 % references), following the structure of RFC 9562. Its normative content is
-% draft 0.3 of SPEC.md; where the two differ, one of them has a defect.
+% draft 0.4 of SPEC.md; where the two differ, one of them has a defect.
 %
 % The IETF accepts submissions only as RFCXML; see README.md in this directory.
 
@@ -25,18 +25,18 @@
 \def\UrlBreaks{\do\/\do.\do-}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-	pdftitle={T32: A Compact Universal Timestamp (draft-sigurdsson-t32-00)},
+	pdftitle={T32: A Compact Universal Timestamp (draft-sigurdsson-t32-01)},
 	pdfauthor={Oddur Sigurdsson},
 	pdfsubject={Internet-Draft: T32, atomic seconds in sortable base32, where a stamp's length is its resolution},
 	pdfkeywords={T32, timestamp, TAI, UTC, leap seconds, base32, Internet-Draft}
 }
 
 % ------------------------------------------------------------------ draft metadata
-\newcommand{\draftname}{draft-sigurdsson-t32-00}
+\newcommand{\draftname}{draft-sigurdsson-t32-01}
 \newcommand{\shorttitle}{T32}
-\newcommand{\published}{1 November 2026}
-\newcommand{\pubmonth}{November 2026}
-\newcommand{\expires}{5 May 2027} % 185 days after posting
+\newcommand{\published}{28 December 2026}
+\newcommand{\pubmonth}{December 2026}
+\newcommand{\expires}{1 July 2027} % 185 days after posting
 \newcommand{\authorshort}{Sigurdsson}
 
 % ------------------------------------------------------------------ house style
@@ -113,7 +113,7 @@ that the past encodes too. 2026-10-31 03:13:00 UTC is \lit{G0S7G6B1}.
 
 A stamp's length is its resolution. Dropping characters names a coarser span
 and appending characters names finer time; every stamp names an interval,
-never a false instant. Byte-wise sorting is time order, and a prefix is a
+not a point. Byte-wise sorting is time order, and a prefix is a
 range query. The canonical 8-character form covers 15,423 BCE to 19,421 CE at
 one-second resolution.
 
@@ -122,9 +122,9 @@ one-second resolution.
 \emph{RFC Editor: please remove this section before publication.}
 
 Source for this draft, its test vectors and two implementations are at
-\url{https://github.com/oddurs/t32}. Errata and questions are welcome as
+\url{https://github.com/serre-ai/t32}. Errata and questions are welcome as
 issues there, and proposals in its Discussions. This draft is self-contained:
-its requirements are those of draft 0.3 of the T32 specification
+its requirements are those of draft 0.4 of the T32 specification
 \xref{T32}, restated here in full, and a difference between the two is a
 defect in one of them. The motivation, terminology, figures and worked example
 are informative additions made for this draft. It is prepared for review;
@@ -218,7 +218,7 @@ Universal Time; see \Sec{sec:before1961}.)
 \item \textbf{Compact.} 8 characters at one second, against 20 for
 \xref{RFC3339} (\lit{2026-10-31T03:13:00Z}).
 \item \textbf{Sortable.} Byte-wise order of canonical text is time order.
-\item \textbf{Honest resolution.} A stamp's length states the resolution of
+\item \textbf{Stated resolution.} A stamp's length states the resolution of
 the record.
 \item \textbf{Hierarchical.} Every prefix is a valid, coarser stamp that
 contains the longer one.
@@ -393,10 +393,10 @@ time scale (TAI from 1961):
 \]
 
 \begin{itemize}
-\item \textbf{Start} is the earliest instant the stamp can mean. Sorting and
-range queries use it.
-\item \textbf{Midpoint} is the best single estimate when one instant is
-required.
+\item \textbf{Start} is the earliest instant that encodes to the stamp. Sorting
+and range queries use it.
+\item \textbf{Midpoint} is the best single estimate of the encoded
+instant when one is required.
 \item \textbf{Containment.} Stamp A contains stamp B exactly when A is a prefix
 of B.
 \item \textbf{No partial overlap.} Two stamps are nested or disjoint; there is
@@ -453,9 +453,10 @@ prefix of all \lit{Z} has no upper bound.
 
 \section{Length and Resolution}\label{sec:resolution}
 
-Length records the resolution of the record: the width of the interval in
-which the instant is stated to lie. It does not describe the accuracy of the
-clock that produced it.
+Length records the resolution of the record: the width of the interval that
+holds the encoded instant. That instant is what the source reported, its
+\textbf{reading}. Length does not describe the accuracy of the clock that
+produced it.
 
 \begin{center}
 \begin{tabular}{@{}rllll@{}}
@@ -486,6 +487,22 @@ a logarithmic scale, the shorter where two are equally near. In integers, $n$
 is the longest length with $32 \cdot u(n)^2 > r^2$. A millisecond clock
 therefore yields at most 10 characters, a nanosecond clock at most 14.
 Encoders SHOULD use one fixed length per field.
+
+\textbf{Readings and events.} A stamp contains the reading, and not always the
+event. A source that truncates to its resolution $r$ reports a time up to $r$
+before the event, so the event lies in $[\mathrm{start}, \mathrm{start} + u(n)
++ r)$, which runs past the end of the stamp. With a millisecond clock at length
+10, about half of all events fall after the end of their stamp, by less than
+1 ms. A shorter stamp makes this rarer (about 1 in 80 at length 9) but does not
+rule it out. To find every event in a span by its true time, widen the start of
+the search by $r$.
+
+\textbf{Exact instants.} The limit on length applies to a stamp that records a
+source's time. A stamp of length 16 can also carry an instant's exact value
+from one program to another, since every biased time held in units of
+\pow{2}{-40} s is one such stamp. Its length then says nothing about a source.
+A format that uses length 16 in this way MUST document that its values are
+exact instants.
 
 \section{Durations}\label{sec:durations}
 
@@ -525,6 +542,9 @@ reaches \pow{2}{40} s.
 \item \textbf{Stamp plus duration.} Add the duration to the stamp's start,
 then floor to the stamp's own length. If the result leaves $[0, 2^{40})$ s,
 the operation MUST fail.
+\item \textbf{Order.} Durations do not sort as text: \lit{+10} comes before
+\lit{+2}, and every positive duration before every negative one. Compare their
+values.
 \item Durations are SI seconds. \lit{+2MC0} is 86,400 s even across a leap
 second; a civil day is a calendar notion.
 \end{itemize}
@@ -616,9 +636,10 @@ final, with \dAT{} = 37 s for every label from 2017-01-01.
 \item A table carries an expiry date: \App{app:dat} expires at
 2027-06-28T00:00:00Z, as does the \lit{leap-seconds.list} it reproduces.
 Converting a label at or after the expiry of the table in use, in either
-direction, is \textbf{provisional}. A converter MUST return that status with
-the result, and MUST NOT fail a conversion for it alone. The status belongs to
-the conversion, not to the stamp.
+direction, is \textbf{provisional}. A converter MUST let its caller learn
+that status, either with the result or by a separate query on the label or
+instant, and MUST document how. It MUST NOT fail a conversion for that status
+alone. The status belongs to the conversion, not to the stamp.
 \item Converters SHOULD be able to report which table they used, identified by
 its expiry date.
 \item If UTC is ever stepped again, \App{app:dat} gains rows in a new version
@@ -637,8 +658,7 @@ is 0, and a stale one is wrong by a whole second or more.
 \item Around a leap second, some clocks smear it across many hours and others
 repeat a second. Readings from those windows can be up to 1 s from the label
 they claim. An encoder SHOULD undo a known smear before encoding. Otherwise,
-stamps from the window are not guaranteed to contain the true instant, and
-SHOULD be marked as such by the application.
+stamps from the window can be wrong by up to 1 s, and SHOULD be marked as such by the application.
 \end{itemize}
 
 \section{Text Form, Display and Parsing}\label{sec:text}
@@ -720,7 +740,7 @@ T32-8     10000000 00110010 01111000 00011001 01100001
 
 \section{Stability}\label{sec:stability}
 
-This document restates draft 0.3 of the T32 specification \xref{T32}. Until
+This document restates draft 0.4 of the T32 specification \xref{T32}. Until
 version 1.0, any part may change. From 1.0, Definitions
 (\Sec{sec:definitions}), Encoding (\Sec{sec:encoding}), Decoding
 (\Sec{sec:decoding}), the grammar (\Sec{sec:syntax}) and the reading of
@@ -737,7 +757,7 @@ posting of this Internet-Draft, following \xref{RFC7942}. The description of
 implementations here is intended to assist the IETF in its decision processes
 in progressing drafts to RFCs. Listing an implementation here does not imply
 endorsement by the IETF. The current list is maintained at
-\url{https://github.com/oddurs/t32/blob/main/IMPLEMENTATIONS.md}.
+\url{https://github.com/serre-ai/t32/blob/main/IMPLEMENTATIONS.md}.
 
 \begin{description}[style=nextline,leftmargin=1.5em]
 \item[\lit{t32} (Rust)] The reference implementation, published as the
@@ -840,8 +860,8 @@ April 2024.}
 \refentry{RFC9562}{Davis, K., Peabody, B., and P. Leach, ``Universally Unique
 IDentifiers (UUIDs)'', RFC~9562, DOI~10.17487/RFC9562, May 2024.}
 \refentry{T32}{Sigurdsson, O., ``T32: A Compact Universal Timestamp'', draft
-0.3, 1 November 2026, tag \lit{spec-draft-0.3},
-\url{https://github.com/oddurs/t32/blob/spec-draft-0.3/SPEC.md}.}
+0.4, 28 December 2026, tag \lit{spec-draft-0.4},
+\url{https://github.com/serre-ai/t32/blob/spec-draft-0.4/SPEC.md}.}
 \refentry{TAI64}{Bernstein, D. J., ``TAI64, TAI64N, and TAI64NA'',
 \url{https://cr.yp.to/libtai/tai64.html}.}
 \refentry{ULID}{``Universally Unique Lexicographically Sortable Identifier'',
@@ -941,7 +961,7 @@ its value.
 This appendix is normative: a conforming implementation reproduces every
 vector in it for its class. A larger set of 782 vectors, including both sides
 of every boundary in \App{app:dat}, is published with \xref{T32} as
-\lit{vectors/t32-vectors.json} at the tag \lit{spec-draft-0.3}. It is
+\lit{vectors/t32-vectors.json} at the tag \lit{spec-draft-0.4}. It is
 informative here, because an Internet-Draft carries its normative content
 itself; an implementation that passes it passes the vectors below.
 
@@ -1221,10 +1241,13 @@ The reading of these labels is frozen at version 1.0, so this question closes
 then.
 \item[The resolution rule] An encoder may use the length whose unit is nearest
 its source's resolution on a logarithmic scale, so a stamp can claim up to
-$\sqrt{32}$ (about 5.7) times more resolution than its source has. The
-stricter alternative is the longest length whose unit is no finer than the
-source, which gives 9 for a millisecond clock instead of 10. The current
-position prefers the familiar lengths 8, 10, 12 and 14.
+$\sqrt{32}$ (about 5.7) times more resolution than its source has, and the
+event often falls just after the stamp ends (\Sec{sec:resolution}). The stricter
+alternative is the longest length whose unit is no finer than the source. For a
+millisecond clock that is 9 instead of 10: about 99\% of stamps then contain the
+event, but each is 31 ms wide, so most of what the clock measured is lost. The
+current position keeps the measurement, prefers the familiar lengths 8, 10, 12
+and 14, and states the bound on the event instead.
 \item[Letter case] Canonical stamps are uppercase. Lowercase reads better in
 URLs and file names, and some systems fold case. Since parsing is
 case-insensitive, the question is only which form is canonical. The current

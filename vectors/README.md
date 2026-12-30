@@ -1,6 +1,6 @@
 # Conformance vectors
 
-[`t32-vectors.json`](t32-vectors.json) holds 782 test vectors for T32 draft 0.3. They are normative: an implementation conforms to a class of the specification when it reproduces every vector for that class. Where a vector and the specification's text disagree, the text decides and the disagreement is an erratum.
+[`t32-vectors.json`](t32-vectors.json) holds 782 test vectors for T32 draft 0.4. They are normative: an implementation conforms to a class of the specification when it reproduces every vector for that class. Where a vector and the specification's text disagree, the text decides and the disagreement is an erratum.
 
 | Section | Class | Each vector |
 | --- | --- | --- |
@@ -29,4 +29,4 @@ python3 tools/oracle.py --check vectors/t32-vectors.json   # verify (CI does thi
 
 The generator is an exact rational-arithmetic oracle written directly from the specification, with its own parsers for stamps, durations and UTC text. It shares no code with the implementations, so a vector that an implementation fails points to a defect in one of the three. Reports are welcome either way.
 
-To use the vectors in your own implementation, load the file from this repository at a fixed tag, such as `spec-draft-0.3`, or vendor a copy with a note of the tag it came from.
+To use the vectors in your own implementation, load the file from this repository at a fixed tag, such as `spec-draft-0.4`, or vendor a copy with a note of the tag it came from.

@@ -20,6 +20,6 @@ You can expect an acknowledgement within a week, and word on whether the report 
 | --- | --- | --- |
 | `t32` crate | 0.3.x | 0.2.x and earlier (0.2.0 also fails the current vectors) |
 | TypeScript implementation | `main` | — |
-| Specification | Draft 0.3 | Earlier drafts |
+| Specification | Draft 0.4 | Earlier drafts |
 
 Fixes are released for the supported versions only; before version 1.0 that is the latest minor release.
